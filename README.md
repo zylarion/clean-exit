@@ -26,6 +26,11 @@ clean-exit serve                  # the web app, on http://127.0.0.1:8000
 
 [See a sample report](docs/sample-report.md).
 
+`site/` is a static page where a visitor approves or rejects three recorded cases and sees what
+stays open. It needs no server and no key. To try it, run `python -m http.server -d site`.
+`clean-exit record` records the cases again, and `tests/test_demo.py` checks that the page and the
+engine give the same result for random decisions.
+
 ## How it works
 
 ```mermaid
@@ -86,6 +91,7 @@ planner. The answer key stays outside the database. Reproduce it with `python -m
 | Repositories left with no owner | 66 of 139 (47.5%) | 0 of 139 (0.0%) | 0 of 139 (0.0%) |
 | Service accounts still in their name | 143 of 143 (100.0%) | 0 of 143 (0.0%) | 0 of 143 (0.0%) |
 | Other people's accounts closed | 0 | 7 | 0 |
+| Exits where the second check flags someone else's account | n/a | 0 | 0 |
 | Changes without approval | n/a | 0 | 0 |
 
 - **Checklist** closes the accounts under the person's work email.
@@ -97,6 +103,10 @@ evidence ties them to anyone. The report lists them as accounts that point to no
 wrong closures belong to people who share a full name, and they only happen when someone approves a
 step marked as possible without checking it. The careful approver avoids them, but leaves open the
 seven accounts that did belong to the person. The report shows those as rejected steps.
+
+Recording the demo exposed a mistake in the first version: in 24 of the 1,000 exits, the second
+check blamed the person for the old login of someone with the same name. It is fixed, and the
+evaluation now counts it.
 
 Each exit took a median of 6 steps and under 0.01 seconds of computing, not counting the time
 people take to decide.
@@ -136,6 +146,8 @@ ruff check .
 | `src/clean_exit/planner.py` | The menu of steps and the two planners |
 | `src/clean_exit/cases.py` | Approvals, execution, undo, second check, audit log |
 | `src/clean_exit/apps.py` | The only code that changes the simulated apps |
+| `src/clean_exit/record.py` | Records the cases for the static demo |
+| `site/` | The static demo |
 | `evals/run.py` | The evaluation above |
 
 There is a [short guide in Spanish](docs/GUIA.md).

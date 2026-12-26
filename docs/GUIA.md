@@ -20,6 +20,19 @@ En la página: elige quién sale y quién decide, prepara el plan, aprueba o rec
 ejecuta lo aprobado, revisa de nuevo y abre el informe. Para empezar de cero, cierra la página y
 corre `clean-exit seed`.
 
+## La demo web
+
+`site/` es una página fija: repite tres casos grabados, sin servidor, sin llave y sin costo. Quien
+la visita aprueba o rechaza cada paso y ve qué queda abierto. Para verla en tu computador:
+
+```sh
+python -m http.server -d site   # y abre http://localhost:8000
+```
+
+Si cambias las reglas o la empresa inventada, corre `clean-exit record` para grabar los casos de
+nuevo. Una prueba compara la página con el programa usando decisiones al azar, así que si dejan de
+coincidir, falla. Esa prueba necesita Node.
+
 ## Las trampas
 
 La empresa inventada tiene 50 personas y seis aplicaciones: directorio, correo, chat, código, mesa
@@ -63,5 +76,8 @@ de ayuda y nube. Algunas personas traen problemas puestos a propósito:
 Los números y los límites están en el [README](../README.md). Se repiten con
 `python -m evals.run`, que guarda los datos con `--json docs/eval.json`.
 
-Lo que falta: medir calidad, costo y tiempo con un modelo real, y una demo pública que repita casos
-grabados.
+Al grabar la demo apareció un error de la primera versión: en 24 de las 1.000 salidas, la segunda
+revisión le atribuía a la persona la cuenta vieja de un tocayo. Está corregido y la evaluación ahora
+lo cuenta.
+
+Lo que falta: medir calidad, costo y tiempo con un modelo real, y publicar la demo.

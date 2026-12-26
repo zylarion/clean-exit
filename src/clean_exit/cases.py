@@ -115,7 +115,7 @@ def decide(conn, case_id, step_id, decision, decided_by, note="") -> None:
         raise CaseError("say why the step is rejected; the report needs it")
     with transaction(conn):
         step = _step(conn, case_id, step_id)
-        if step["status"] not in ("proposed", "approved", "rejected", "failed"):
+        if step["status"] not in ("proposed", "approved", "rejected", "failed", "undone"):
             raise CaseError(f"{step_id} is already {step['status']}")
         digest = _digest(case_id, step)
         conn.execute(
@@ -230,11 +230,12 @@ def verify(conn, case_id) -> dict:
     ids |= {r["email"] for r in conn.execute(
         "SELECT email, secondary_email FROM accounts WHERE email IS NOT NULL")
         if r["secondary_email"] in ids}
-    others = {}
-    for r in conn.execute("SELECT person_id, email FROM people WHERE person_id<>?", (pid,)):
-        others[r["person_id"].casefold()] = others[r["email"]] = True
-    for r in conn.execute("SELECT email FROM aliases WHERE person_id<>?", (pid,)):
-        others[r["email"]] = True
+    others, other_handles = set(), set()
+    for r in conn.execute("SELECT * FROM people WHERE person_id<>?", (pid,)):
+        others |= {r["person_id"].casefold(), r["email"]}
+        other_handles.add(r["handle"])
+    others |= {r["email"] for r in conn.execute(
+        "SELECT email FROM aliases WHERE person_id<>?", (pid,))}
 
     def names_person(*texts) -> bool:
         joined = " \n ".join(t.casefold() for t in texts if t)
@@ -250,7 +251,10 @@ def verify(conn, case_id) -> dict:
                 live.append({"app": a["app"], "target": a["account_id"],
                              "what": f"{a['login']} still names them as responsible"})
             continue
-        someone_else = any((f or "").casefold() in others for f in fields[1:])
+        # A namesake's account shares the name but carries the other person's email or handle.
+        someone_else = (any((f or "").casefold() in others for f in fields[1:])
+                        or not other_handles.isdisjoint(re.split(r"[^a-z0-9]+",
+                                                                 a["login"].casefold())))
         same_name = a["display_name"].casefold() == person["name"].casefold()
         if names_person(*fields) or (same_name and not someone_else):
             mine.add(key)

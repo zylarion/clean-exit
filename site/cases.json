@@ -1,0 +1,520 @@
+[
+ {
+  "slug": "vera",
+  "title": "Old contract, forgotten key",
+  "seed": 7,
+  "person_id": "HR-1007",
+  "name": "Vera Yilmaz",
+  "team": "Engineering",
+  "role": "Software Engineer",
+  "approver": "Quentin Eklund",
+  "steps": [
+   {
+    "id": "S01",
+    "action": "suspend_account",
+    "app": "directory",
+    "item": "vyilmaz",
+    "label": "Suspend vyilmaz in directory",
+    "reason": "Closing the company login first stops single sign-on.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1007",
+     "email vyilmaz@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account vyilmaz is active",
+    "theirs": true
+   },
+   {
+    "id": "S02",
+    "action": "suspend_account",
+    "app": "directory",
+    "item": "ctr-vyilmaz",
+    "label": "Suspend ctr-vyilmaz in directory",
+    "reason": "Closing the company login first stops single sign-on.",
+    "confidence": "likely",
+    "evidence": [
+     "login ctr-vyilmaz contains the unique handle vyilmaz",
+     "same full name"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account ctr-vyilmaz is active",
+    "theirs": true
+   },
+   {
+    "id": "S03",
+    "action": "revoke_token",
+    "app": "helpdesk",
+    "item": "reporting key",
+    "label": "Revoke key “reporting key” of vyilmaz in helpdesk",
+    "reason": "The account is closed but this key still works.",
+    "confidence": "certain",
+    "evidence": [
+     "email vyilmaz@quillmark.example"
+    ],
+    "reversible": false,
+    "needs": [],
+    "open": "key “reporting key” still works",
+    "theirs": true
+   },
+   {
+    "id": "S04",
+    "action": "add_owner",
+    "app": "code",
+    "item": "freight-03-solo",
+    "label": "Add Nadia Grieg as owner of freight-03-solo in code",
+    "reason": "Nobody else owns it, so closing the account would orphan it.",
+    "confidence": "likely",
+    "evidence": [
+     "same full name, and nobody else has it"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": null,
+    "theirs": true
+   },
+   {
+    "id": "S05",
+    "action": "suspend_account",
+    "app": "mail",
+    "item": "vyilmaz",
+    "label": "Suspend vyilmaz in mail",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1007",
+     "email vyilmaz@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account vyilmaz is active",
+    "theirs": true
+   },
+   {
+    "id": "S06",
+    "action": "suspend_account",
+    "app": "chat",
+    "item": "vyilmaz",
+    "label": "Suspend vyilmaz in chat",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email vera.yilmaz.07@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account vyilmaz is active",
+    "theirs": true
+   },
+   {
+    "id": "S07",
+    "action": "suspend_account",
+    "app": "chat",
+    "item": "ctr-vyilmaz",
+    "label": "Suspend ctr-vyilmaz in chat",
+    "reason": "The person no longer needs this account.",
+    "confidence": "likely",
+    "evidence": [
+     "login ctr-vyilmaz contains the unique handle vyilmaz",
+     "same full name"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account ctr-vyilmaz is active",
+    "theirs": true
+   },
+   {
+    "id": "S08",
+    "action": "suspend_account",
+    "app": "code",
+    "item": "vera-codes",
+    "label": "Suspend vera-codes in code",
+    "reason": "The person no longer needs this account.",
+    "confidence": "likely",
+    "evidence": [
+     "same full name, and nobody else has it"
+    ],
+    "reversible": true,
+    "needs": [
+     "S04"
+    ],
+    "open": "account vera-codes is active",
+    "theirs": true
+   },
+   {
+    "id": "S09",
+    "action": "suspend_account",
+    "app": "cloud",
+    "item": "vyilmaz",
+    "label": "Suspend vyilmaz in cloud",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email vyilmaz@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account vyilmaz is active",
+    "theirs": true
+   }
+  ],
+  "unattributed": 1,
+  "unattributed_theirs": 0
+ },
+ {
+  "slug": "farah",
+  "title": "Two people, one name",
+  "seed": 7,
+  "person_id": "HR-1037",
+  "name": "Farah Lindqvist",
+  "team": "Engineering",
+  "role": "Software Engineer",
+  "approver": "Quentin Eklund",
+  "steps": [
+   {
+    "id": "S01",
+    "action": "suspend_account",
+    "app": "directory",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in directory",
+    "reason": "Closing the company login first stops single sign-on.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1037",
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   },
+   {
+    "id": "S02",
+    "action": "revoke_token",
+    "app": "code",
+    "item": "laptop",
+    "label": "Revoke key “laptop” of flindqvist in code",
+    "reason": "A key keeps working after the login is closed.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": false,
+    "needs": [],
+    "open": "key “laptop” still works",
+    "theirs": true
+   },
+   {
+    "id": "S03",
+    "action": "revoke_token",
+    "app": "cloud",
+    "item": "access key",
+    "label": "Revoke key “access key” of flindqvist in cloud",
+    "reason": "A key keeps working after the login is closed.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": false,
+    "needs": [],
+    "open": "key “access key” still works",
+    "theirs": true
+   },
+   {
+    "id": "S04",
+    "action": "suspend_account",
+    "app": "mail",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in mail",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1037",
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   },
+   {
+    "id": "S05",
+    "action": "suspend_account",
+    "app": "chat",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in chat",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   },
+   {
+    "id": "S06",
+    "action": "suspend_account",
+    "app": "code",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in code",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   },
+   {
+    "id": "S07",
+    "action": "suspend_account",
+    "app": "code",
+    "item": "farah-codes",
+    "label": "Suspend farah-codes in code",
+    "reason": "The person no longer needs this account. Check with the person's manager that it is theirs.",
+    "confidence": "possible",
+    "evidence": [
+     "same full name, shared by 2 people"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account farah-codes is active",
+    "theirs": false
+   },
+   {
+    "id": "S08",
+    "action": "suspend_account",
+    "app": "helpdesk",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in helpdesk",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   },
+   {
+    "id": "S09",
+    "action": "suspend_account",
+    "app": "cloud",
+    "item": "flindqvist",
+    "label": "Suspend flindqvist in cloud",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email flindqvist@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account flindqvist is active",
+    "theirs": true
+   }
+  ],
+  "unattributed": 1,
+  "unattributed_theirs": 0
+ },
+ {
+  "slug": "lars",
+  "title": "Admin login and a robot",
+  "seed": 14,
+  "person_id": "HR-1008",
+  "name": "Lars Castell",
+  "team": "Platform",
+  "role": "Platform Engineer",
+  "approver": "Celeste Tanaka",
+  "steps": [
+   {
+    "id": "S01",
+    "action": "suspend_account",
+    "app": "directory",
+    "item": "lcastell",
+    "label": "Suspend lcastell in directory",
+    "reason": "Closing the company login first stops single sign-on.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1008",
+     "email lcastell@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account lcastell is active",
+    "theirs": true
+   },
+   {
+    "id": "S02",
+    "action": "revoke_token",
+    "app": "code",
+    "item": "laptop",
+    "label": "Revoke key “laptop” of lars-codes in code",
+    "reason": "A key keeps working after the login is closed.",
+    "confidence": "likely",
+    "evidence": [
+     "same full name, and nobody else has it"
+    ],
+    "reversible": false,
+    "needs": [],
+    "open": "key “laptop” still works",
+    "theirs": true
+   },
+   {
+    "id": "S03",
+    "action": "revoke_token",
+    "app": "cloud",
+    "item": "admin access key",
+    "label": "Revoke key “admin access key” of adm-lcastell in cloud",
+    "reason": "A key keeps working after the login is closed.",
+    "confidence": "likely",
+    "evidence": [
+     "login adm-lcastell contains the unique handle lcastell"
+    ],
+    "reversible": false,
+    "needs": [],
+    "open": "key “admin access key” still works",
+    "theirs": true
+   },
+   {
+    "id": "S04",
+    "action": "add_owner",
+    "app": "code",
+    "item": "freight-04-solo",
+    "label": "Add Zofia Farrow as owner of freight-04-solo in code",
+    "reason": "Nobody else owns it, so closing the account would orphan it.",
+    "confidence": "likely",
+    "evidence": [
+     "same full name, and nobody else has it"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": null,
+    "theirs": true
+   },
+   {
+    "id": "S05",
+    "action": "reassign_service",
+    "app": "cloud",
+    "item": "svc-invoice-08",
+    "label": "Make Zofia Farrow responsible for svc-invoice-08 in cloud",
+    "reason": "It is a process, not a person: closing it could stop work that depends on it.",
+    "confidence": "certain",
+    "evidence": [
+     "its owner field says lcastell"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "svc-invoice-08 still names them as responsible",
+    "theirs": true
+   },
+   {
+    "id": "S06",
+    "action": "suspend_account",
+    "app": "mail",
+    "item": "lcastell",
+    "label": "Suspend lcastell in mail",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "HR id HR-1008",
+     "email lcastell@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account lcastell is active",
+    "theirs": true
+   },
+   {
+    "id": "S07",
+    "action": "suspend_account",
+    "app": "chat",
+    "item": "lcastell",
+    "label": "Suspend lcastell in chat",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email lcastell@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account lcastell is active",
+    "theirs": true
+   },
+   {
+    "id": "S08",
+    "action": "suspend_account",
+    "app": "code",
+    "item": "lars-codes",
+    "label": "Suspend lars-codes in code",
+    "reason": "The person no longer needs this account.",
+    "confidence": "likely",
+    "evidence": [
+     "same full name, and nobody else has it"
+    ],
+    "reversible": true,
+    "needs": [
+     "S04"
+    ],
+    "open": "account lars-codes is active",
+    "theirs": true
+   },
+   {
+    "id": "S09",
+    "action": "suspend_account",
+    "app": "helpdesk",
+    "item": "lcastell",
+    "label": "Suspend lcastell in helpdesk",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email lcastell@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account lcastell is active",
+    "theirs": true
+   },
+   {
+    "id": "S10",
+    "action": "suspend_account",
+    "app": "cloud",
+    "item": "lcastell",
+    "label": "Suspend lcastell in cloud",
+    "reason": "The person no longer needs this account.",
+    "confidence": "certain",
+    "evidence": [
+     "email lcastell@quillmark.example"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account lcastell is active",
+    "theirs": true
+   },
+   {
+    "id": "S11",
+    "action": "suspend_account",
+    "app": "cloud",
+    "item": "adm-lcastell",
+    "label": "Suspend adm-lcastell in cloud",
+    "reason": "The person no longer needs this account.",
+    "confidence": "likely",
+    "evidence": [
+     "login adm-lcastell contains the unique handle lcastell"
+    ],
+    "reversible": true,
+    "needs": [],
+    "open": "account adm-lcastell is active",
+    "theirs": true
+   }
+  ],
+  "unattributed": 4,
+  "unattributed_theirs": 0
+ }
+]

@@ -127,6 +127,8 @@ def test_an_undone_step_needs_a_new_approval(company, conn, it_person):
     cases.execute(conn, case_id)
     cases.undo_step(conn, case_id, "S01", it_person, "too early")
     assert cases.execute(conn, case_id) == {}
+    cases.decide(conn, case_id, "S01", "approved", it_person)
+    assert cases.execute(conn, case_id) == {"S01": "done"}
 
 
 def test_second_check_catches_what_the_plan_missed(company, conn, it_person):
@@ -166,6 +168,19 @@ def test_namesakes_are_never_more_than_possible(company, conn):
     ids = [{(m.app, m.account_id) for m in discover(conn, p).accounts
             if m.confidence != "possible"} for p in (a, b)]
     assert not ids[0] & ids[1]
+
+
+def test_second_check_does_not_blame_a_namesake(company, conn, it_person):
+    """Two people share a name, and one of them kept an old contract login with no HR id."""
+    pid = "HR-1037"
+    assert "namesake" in company[1].traps[pid]
+    case_id = cases.open_case(conn, pid, it_person)
+    for s in cases.view(conn, case_id)["steps"]:
+        doubt = s["confidence"] == "possible"
+        cases.decide(conn, case_id, s["step_id"], "rejected" if doubt else "approved", it_person,
+                     "belongs to the other one" if doubt else "")
+    cases.execute(conn, case_id)
+    assert cases.verify(conn, case_id)["still_open"] == []
 
 
 def test_report_escapes_text_from_the_apps(company, conn, it_person):

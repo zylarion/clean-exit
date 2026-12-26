@@ -57,6 +57,6 @@ def test_evaluation_keeps_its_guarantees():
     assert exits == 50 and broken == 0
     for mode in ("approve all", "careful"):
         assert total[mode]["unapproved"] == total[mode]["orphaned"] == 0
-        assert total[mode]["missed_silently"] == 0
+        assert total[mode]["missed_silently"] == total[mode]["false_alarms"] == 0
     assert total["careful"]["wrong_closures"] == 0
     assert total["careful"]["missed_accounts"] < total["checklist"]["missed_accounts"]

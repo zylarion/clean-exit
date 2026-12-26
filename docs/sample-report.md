@@ -4,10 +4,10 @@
 
 - **Verdict:** clean
 - **Accounts that point to nobody:** 1 (listed below; look at them before you call this finished)
-- **Case:** EXIT-49cce6ad, opened 2026-12-26T09:13:33+00:00
+- **Case:** EXIT-30d1df23, opened 2026-12-26T14:02:06+00:00
 - **Person:** HR-1007, Software Engineer, Engineering
 - **Planner:** rules
-- **Second check:** 2026-12-26T09:13:33+00:00
+- **Second check:** 2026-12-26T14:02:06+00:00
 - **Audit log:** 20 entries, chain intact
 
 ## Steps
@@ -38,25 +38,25 @@ No evidence ties these to anyone in the company. One could belong to the person 
 
 | # | When (UTC) | Who | Event | Step | Hash |
 |---|---|---|---|---|---|
-| 1 | 2026-12-26T09:13:33+00:00 | HR-1003 | case\_opened |  | 76dcca23c5fa |
-| 2 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S01 | 3d8cc63b275b |
-| 3 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S02 | 219d0d103c2a |
-| 4 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S03 | 7d8d6e1c8ab8 |
-| 5 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S04 | a3e22357b147 |
-| 6 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S05 | cb50ddb2b520 |
-| 7 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S06 | 41df6e18de73 |
-| 8 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S07 | 1b6c306b54b0 |
-| 9 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S08 | d52d7522172c |
-| 10 | 2026-12-26T09:13:33+00:00 | HR-1003 | step\_approved | S09 | 91714b22b83d |
-| 11 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S01 | da60e30d8209 |
-| 12 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S02 | ccf2e931250d |
-| 13 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S03 | ef9c15f4399b |
-| 14 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S04 | 6b1d99869c33 |
-| 15 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S05 | 78f7d28ef920 |
-| 16 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S06 | 6538d3b13fb2 |
-| 17 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S07 | 12b3186b6caf |
-| 18 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S08 | 8e56f5ec6885 |
-| 19 | 2026-12-26T09:13:33+00:00 | executor | step\_done | S09 | 7f61fb289e57 |
-| 20 | 2026-12-26T09:13:33+00:00 | verifier | verified |  | 8a9a830fc625 |
+| 1 | 2026-12-26T14:02:06+00:00 | HR-1003 | case\_opened |  | 795906044265 |
+| 2 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S01 | 2a079e9bb94b |
+| 3 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S02 | fef65ad63eb3 |
+| 4 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S03 | 3a7f79484562 |
+| 5 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S04 | c0883688cbe3 |
+| 6 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S05 | 9022fb413a69 |
+| 7 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S06 | fa2d842ccb8a |
+| 8 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S07 | f7dc98fc3986 |
+| 9 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S08 | f159f62487b1 |
+| 10 | 2026-12-26T14:02:06+00:00 | HR-1003 | step\_approved | S09 | 062f0c1af3a1 |
+| 11 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S01 | f9088b66084d |
+| 12 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S02 | 727c187307d6 |
+| 13 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S03 | f59d20c722f1 |
+| 14 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S04 | 568bc4f92f56 |
+| 15 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S05 | 5f287c9a097e |
+| 16 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S06 | 0cb52fb7b961 |
+| 17 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S07 | 7db55d905021 |
+| 18 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S08 | 86b4430e2443 |
+| 19 | 2026-12-26T14:02:06+00:00 | executor | step\_done | S09 | c14423299d94 |
+| 20 | 2026-12-26T14:02:06+00:00 | verifier | verified |  | 6cb66552de8d |
 
 This record can support the evidence for access removal that SOC 2 criteria CC6.2 and CC6.3 ask for. It is not a compliance statement.

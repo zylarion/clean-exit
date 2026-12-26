@@ -1,4 +1,4 @@
-"""Command line: seed, serve, mcp and a full demo that needs no browser."""
+"""Command line: seed, serve, mcp, record and a full demo that needs no browser."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import cases, db, report, world
+from . import cases, db, record, report, world
 from .planner import ClaudePlanner, RulesPlanner
 
 DEFAULT_DB = Path("data/clean-exit.db")
@@ -63,6 +63,8 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("mcp", help="run the MCP server over stdio")
     run = sub.add_parser("demo", help="run one exit in memory and print the report")
     run.add_argument("--out", type=Path, help="write the report here instead")
+    rec = sub.add_parser("record", help="record the cases that the static demo replays")
+    rec.add_argument("--out", type=Path, default=Path("site/cases.json"))
     args = parser.parse_args(argv)
     planner = ClaudePlanner() if args.planner == "claude" else RulesPlanner()
 
@@ -78,6 +80,9 @@ def main(argv: list[str] | None = None) -> None:
 
         uvicorn.run(create_app(_open(args.db, args.seed), planner), host="127.0.0.1",
                     port=args.port)
+    elif args.command == "record":
+        args.out.write_text(record.dump(), encoding="utf-8")
+        print(f"Cases written to {args.out}")
     elif args.command == "mcp":
         from .mcp_server import create_server
 

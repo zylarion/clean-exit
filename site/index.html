@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Exit demo</title>
+<meta name="claude:search" content="Interactive demo of Clean Exit, an offboarding agent. Pick an invented employee who is leaving, approve or reject each step of the plan, run it and see what the second check finds. A vermilion board shows every account, key and repository that is still open. Also covers how it works, results and limits.">
+<meta name="description" content="Approve an employee exit step by step and see what stays open. Invented data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0f0c0b,#f7efec);--soft:light-dark(#5c5350,#b5a7a1);--line:light-dark(#d9d2cf,#40342f);--hot:#ff4a1c;--on:#160501;--panel:light-dark(#f5f2f1,#1e1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(16px,calc((100% - 1240px)/2),4vw)}
+.hot{background:var(--hot);color:var(--on)}
+.stack{display:grid;gap:16px;align-content:start}
+button,select{font:inherit;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:0;min-height:44px;padding:8px 16px;cursor:pointer}
+select{font-weight:400;font-size:16px;width:100%;color:var(--ink);background:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.hot :focus-visible{outline-color:var(--on)}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#picker button{text-align:start;padding:12px 14px;margin-inline-end:-1.5px}#picker span{display:block;font-weight:400;font-size:14px}
+#top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between;margin-bottom:20px}
+#count{font-size:clamp(64px,13vw,120px);line-height:.85}
+#board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--on)}
+#board div{padding:12px 10px 4px 0}#board h3{margin-bottom:8px}
+#board p{border:1.5px solid var(--on);background:var(--on);color:#fff;padding:6px 8px;margin-bottom:6px;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+#board p.off{background:none;color:var(--on);text-decoration:line-through}#board p.kept{background:none;color:var(--on);border-style:dashed}
+#board small{display:block;font-size:13px}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+#steps li{border-top:1.5px solid var(--line);padding:16px 0;display:grid;gap:8px;align-content:start}
+#steps strong{font-weight:600}#steps p{font-size:15px;color:var(--soft)}#steps .state{color:var(--ink);font-weight:600}
+#steps .doubt{color:var(--ink)}.doubt mark{background:var(--hot);color:var(--on);padding:1px 6px}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--ink);padding-block:12px;z-index:1}
+#bar p{flex:1 1 180px}
+#run,#run:disabled{background:var(--hot);color:var(--on);border-color:var(--hot)}
+#result ul{margin:0;padding-inline-start:20px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.flow{list-style:none;margin:0;padding:0}.flow li{border-top:1.5px solid var(--line);padding:14px 0}.flow b{display:block}
+.bar{display:grid;gap:4px;margin-bottom:18px}.bar i{display:block;height:44px;background:var(--ink)}.bar.us i{background:var(--hot)}
+.bar .big{font-size:40px}
+.limits li{margin-bottom:8px}.soft{color:var(--soft)}
+@media(max-width:860px){.two,#steps{grid-template-columns:minmax(0,1fr)}#board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}#picker{grid-template-columns:minmax(0,1fr)}#picker button{margin:0 0 -1.5px}}
+</style></head><body>
+<header class="band stack">
+  <h1>Clean Exit</h1>
+  <p>When someone leaves, the usual checklist closes the accounts under their work email and forgets the rest. This agent looks for all of them and proposes each step. Nothing happens until you approve it.</p>
+  <div id="picker" role="group" aria-label="Who is leaving"></div>
+</header>
+<main>
+<section class="hot band" aria-label="What is still open">
+  <div id="top"><div><h2 id="who">Loading the case</h2><p id="role"></p></div><div class="row"><span class="big" id="count"></span><span id="unit"></span></div></div>
+  <div id="board"></div>
+</section>
+<section class="band stack">
+  <h2>You decide each step</h2>
+  <p class="soft" id="as"></p>
+  <ol id="steps"></ol>
+</section>
+<div id="bar" class="band"><div class="row"><p id="tally" role="status"></p><button id="rest">Approve the rest</button><button id="run">Run approved steps</button></div></div>
+<section id="result" class="band stack" hidden tabindex="-1">
+  <h2 id="verdict"></h2>
+  <p id="meaning"></p>
+  <ul id="found"></ul>
+  <h3>Checked against the answer key</h3>
+  <p id="key"></p>
+  <div class="row"><button id="again">Start again</button></div>
+</section>
+<section class="band two" style="background:var(--panel)">
+  <div class="stack"><h2>How it works</h2><p>The plan you just worked through was recorded from the real Python engine. Your decisions are replayed here by a small script that is tested against that engine.</p></div>
+  <ol class="flow">
+    <li><b>Code finds the accounts</b>It reads six apps and keeps the evidence for each match: certain, likely or possible.</li>
+    <li><b>A planner explains the steps</b>Fixed rules by default, or one model call. A model can mark a step as doubtful. It cannot add, change or remove one.</li>
+    <li><b>A person approves</b>The approval is tied to the exact step. If the step changes later, it does not run.</li>
+    <li><b>Plain code executes</b>Everything can be undone except revoking a key, and it says so before you approve.</li>
+    <li><b>A second check looks again</b>It uses separate, simpler logic and writes the evidence report.</li>
+  </ol>
+</section>
+<section class="band two">
+  <div class="stack"><h2>Fewer forgotten accounts in 1,000 invented exits</h2><p>Share of accounts left open after the exit, in 20 invented companies of 50 people. Run with the fixed rules, without a model.</p>
+  <p class="soft">The approver here rejects every step marked as possible.</p></div>
+  <div>
+    <div class="bar"><span class="big">19.6%</span><i style="width:100%"></i>Closing only what is under the work email</div>
+    <div class="bar us"><span class="big">0.8%</span><i style="width:4.1%"></i>Clean Exit</div>
+    <ul class="limits"><li>No change ran without approval.</li><li>Nobody else's account was closed. If the approver accepts everything unread, seven are.</li><li>Quality, cost and time with a real model: to be measured.</li></ul>
+  </div>
+</section>
+<section class="band two" style="background:var(--panel)">
+  <h2>What it does not do yet</h2>
+  <ul class="limits" style="margin:0;padding-inline-start:20px">
+    <li>The traps and the matching rules come from the same project, so the numbers show that the design holds, not how it would do in a real company.</li>
+    <li>The six apps are simulated. There are no connectors to real products.</li>
+    <li>An account with a pseudonym and a personal email cannot be tied to anyone. The report lists it for someone to recognise.</li>
+    <li>The local app has no login, so it is not ready for real use.</li>
+  </ul>
+</section>
+</main>
+<footer class="band soft"><p>The company, the people and the accounts are invented. The code was written from scratch and comes from no employer or client.</p></footer>
+<script src="replay.js"></script>
+<script src="demo.js"></script>
+</body></html>

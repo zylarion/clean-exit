@@ -62,10 +62,10 @@ function stepCard(step) {
   const tools = el("div", undefined, "tools");
   const decide = (decision, note) => attempt(async () => show(await call(`${base}/decision`,
     { decision, decided_by: $("actor").value, note })));
-  if (["proposed", "rejected", "failed"].includes(step.status)) {
+  if (["proposed", "rejected", "failed", "undone"].includes(step.status)) {
     tools.append(button("Approve", () => decide("approved", "")));
   }
-  if (["proposed", "approved", "failed"].includes(step.status)) {
+  if (["proposed", "approved", "failed", "undone"].includes(step.status)) {
     tools.append(button("Reject", () => {
       const note = ask("Why should this stay as it is?");
       if (note) decide("rejected", note);

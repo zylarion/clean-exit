@@ -69,7 +69,8 @@ def _clean_exit(conn, pid, careful: bool) -> dict:
         "SELECT step_digest FROM app_log"))
     case = cases.view(conn, case_id)
     return {"seconds": seconds, "unapproved": unapproved, "steps": len(steps),
-            "verdict": check["verdict"], "intact": cases.audit_is_intact(conn, case_id),
+            "verdict": check["verdict"], "still_open": check["still_open"],
+            "intact": cases.audit_is_intact(conn, case_id),
             "listed": {(u["app"], u["account_id"]) for u in case["unattributed"]},
             "rejected": {(s["app"], s["target"]) for s in steps
                          if careful and s["confidence"] == "possible"}}
@@ -79,7 +80,8 @@ def _run_company(seed: int) -> tuple[dict, list[float], list[int], int, int]:
     modes = ("checklist", "approve all", "careful")
     total = {m: dict.fromkeys(("accounts", "missed_accounts", "missed_silently", "keys",
                                "missed_keys", "wrong_closures", "sole", "orphaned", "services",
-                               "services_left", "unapproved", "said_clean_but_missed"), 0)
+                               "services_left", "unapproved", "said_clean_but_missed",
+                               "false_alarms"), 0)
              for m in modes}
     seconds, steps, exits, broken = [], [], 0, 0
     source = db.create(":memory:")
@@ -115,6 +117,10 @@ def _run_company(seed: int) -> tuple[dict, list[float], list[int], int, int]:
             t["services_left"] += sum(refs[k] == old[k] for k in want["services"])
             t["unapproved"] += info.get("unapproved", 0)
             t["said_clean_but_missed"] += info.get("verdict") == "clean" and bool(silent)
+            # The second check complains about an account that belongs to someone else.
+            t["false_alarms"] += any(
+                truth.holder.get((x["app"], x["target"]), pid) != pid
+                for x in info.get("still_open", ()))
             if mode == "careful":
                 seconds.append(info["seconds"])
                 steps.append(info["steps"])
@@ -152,6 +158,9 @@ def table(r: dict) -> str:
             for label, bad, of in rows]
     out.append("| Other people's accounts closed | "
                + " | ".join(str(r["modes"][m]["wrong_closures"]) for m in r["modes"]) + " |")
+    out.append("| Exits where the second check flags someone else's account | n/a | "
+               + " | ".join(str(r["modes"][m]["false_alarms"]) for m in list(r["modes"])[1:])
+               + " |")
     out.append("| Changes without approval | n/a | "
                + " | ".join(str(r["modes"][m]["unapproved"]) for m in list(r["modes"])[1:]) + " |")
     return "\n".join(out)
