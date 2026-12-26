@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Exit</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f5; --card: #fff; --ink: #17211c; --soft: #56645c;
+    --line: #d9dfda; --go: #17694a; --warn: #8f5a00; --stop: #a3322a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121714; --card: #1a211d; --ink: #e8eeea;
+    --soft: #9dada4; --line: #2f3a34; --go: #6fcf9f; --warn: #e5b45b; --stop: #f0938a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  .soft { color: var(--soft); } .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+  label { display: grid; gap: .25rem; font-size: .875rem; color: var(--soft); flex: 1 1 14rem; }
+  select, input, button { font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-radius: .5rem; padding: .5rem .75rem; min-height: 2.75rem; max-width: 100%; }
+  button { cursor: pointer; } button.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  li.step { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; }
+  li.step p { margin: .25rem 0; overflow-wrap: anywhere; } li.step strong { font-weight: 600; }
+  .certain, .done, .approved, .clean { color: var(--go); } .possible, .undone { color: var(--warn); }
+  .rejected, .failed, .open { color: var(--stop); }
+  .tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  #message { min-height: 1.5rem; margin: 1rem 0; } #check ul { padding-left: 1.25rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clean Exit</h1>
+  <p class="soft">Invented company, invented people. Nothing runs until someone approves it.</p>
+  <div class="row">
+    <label>Who is leaving <select id="leaver"></select></label>
+    <label>You decide as <select id="actor"></select></label>
+    <button class="main" id="open">Prepare the plan</button>
+  </div>
+  <p id="message" role="status"></p>
+  <section id="case" hidden>
+    <h2 id="title"></h2>
+    <p id="summary" class="soft"></p>
+    <ol id="steps"></ol>
+    <div class="tools">
+      <button class="main" id="run">Run approved steps</button>
+      <button id="verify">Check again</button>
+      <button id="report">Open the report</button>
+    </div>
+    <div id="check"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

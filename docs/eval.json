@@ -1,0 +1,55 @@
+{
+  "companies": 20,
+  "seeds": [
+    100,
+    119
+  ],
+  "exits": 1000,
+  "modes": {
+    "checklist": {
+      "accounts": 5290,
+      "missed_accounts": 1035,
+      "missed_silently": 1035,
+      "keys": 755,
+      "missed_keys": 755,
+      "wrong_closures": 0,
+      "sole": 139,
+      "orphaned": 66,
+      "services": 143,
+      "services_left": 143,
+      "unapproved": 0,
+      "said_clean_but_missed": 0
+    },
+    "approve all": {
+      "accounts": 5290,
+      "missed_accounts": 36,
+      "missed_silently": 0,
+      "keys": 755,
+      "missed_keys": 21,
+      "wrong_closures": 7,
+      "sole": 139,
+      "orphaned": 0,
+      "services": 143,
+      "services_left": 0,
+      "unapproved": 0,
+      "said_clean_but_missed": 0
+    },
+    "careful": {
+      "accounts": 5290,
+      "missed_accounts": 43,
+      "missed_silently": 0,
+      "keys": 755,
+      "missed_keys": 24,
+      "wrong_closures": 0,
+      "sole": 139,
+      "orphaned": 0,
+      "services": 143,
+      "services_left": 0,
+      "unapproved": 0,
+      "said_clean_but_missed": 0
+    }
+  },
+  "median_seconds": 0.0068,
+  "median_steps": 6.0,
+  "broken_audit_chains": 0
+}
