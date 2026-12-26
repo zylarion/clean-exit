@@ -24,8 +24,9 @@ corre `clean-exit seed`.
 
 `site/` es una página fija: repite tres casos grabados, sin servidor, sin llave y sin costo. Quien
 la visita aprueba o rechaza cada paso y ve qué queda abierto. Está en
-https://zylarion.github.io/clean-exit/ y se publica sola con cada cambio en `main`, después de pasar
-las pruebas. Para verla en tu computador:
+https://zylarion.github.io/clean-exit/, que la sirve el repo del portafolio desde su carpeta
+`clean-exit/`. No se publica sola: cuando cambies `site/`, copia la carpeta allá, cambia el enlace
+del pie de `index.html` si hace falta y súbela. Para verla en tu computador:
 
 ```sh
 python -m http.server -d site   # y abre http://localhost:8000
