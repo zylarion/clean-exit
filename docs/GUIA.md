@@ -23,7 +23,9 @@ corre `clean-exit seed`.
 ## La demo web
 
 `site/` es una página fija: repite tres casos grabados, sin servidor, sin llave y sin costo. Quien
-la visita aprueba o rechaza cada paso y ve qué queda abierto. Para verla en tu computador:
+la visita aprueba o rechaza cada paso y ve qué queda abierto. Está en
+https://zylarion.github.io/clean-exit/ y se publica sola con cada cambio en `main`, después de pasar
+las pruebas. Para verla en tu computador:
 
 ```sh
 python -m http.server -d site   # y abre http://localhost:8000
@@ -80,4 +82,4 @@ Al grabar la demo apareció un error de la primera versión: en 24 de las 1.000 
 revisión le atribuía a la persona la cuenta vieja de un tocayo. Está corregido y la evaluación ahora
 lo cuenta.
 
-Lo que falta: medir calidad, costo y tiempo con un modelo real, y publicar la demo.
+Lo que falta: medir calidad, costo y tiempo con un modelo real.

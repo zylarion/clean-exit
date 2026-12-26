@@ -16,6 +16,8 @@ break things, by treating a service account as if it were a person.
 
 ## Demo
 
+**[Try it in your browser](https://zylarion.github.io/clean-exit/)**, or run it yourself.
+
 Python 3.11 or later. No API key, no cost.
 
 ```sh
@@ -27,7 +29,7 @@ clean-exit serve                  # the web app, on http://127.0.0.1:8000
 [See a sample report](docs/sample-report.md).
 
 `site/` is a static page where a visitor approves or rejects three recorded cases and sees what
-stays open. It needs no server and no key. To try it, run `python -m http.server -d site`.
+stays open. It needs no server and no key. To try it locally, run `python -m http.server -d site`.
 `clean-exit record` records the cases again, and `tests/test_demo.py` checks that the page and the
 engine give the same result for random decisions.
 
